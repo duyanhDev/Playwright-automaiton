@@ -1,3 +1,4 @@
+import { Outlet } from "react-router";
 import Header from "./feature/header/header";
 
 function MainLayout() {
@@ -5,7 +6,9 @@ function MainLayout() {
     <>
       <Header />
       <div>
-        <main></main>
+        <main>
+          <Outlet />
+        </main>
       </div>
     </>
   );

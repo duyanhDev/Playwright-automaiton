@@ -3,9 +3,9 @@ import { Navigate, Outlet } from "react-router";
 const GuestRoute = () => {
   const user = localStorage.getItem("userName");
 
-  // Đã đăng nhập thì chuyển về trang chủ
+  // Đã đăng nhập thì chuyển đến dashboard
   if (user) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
 
   // Chưa đăng nhập thì cho phép truy cập

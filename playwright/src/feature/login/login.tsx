@@ -11,22 +11,25 @@ const Login = () => {
     password: "",
   });
 
-  const [showPassword, setShowPassword] = useState(false);
-
   const navigate = useNavigate();
 
   const authLogin = () => {
-    const userName = "duyanh22211";
-    const passWord = "duyanh123";
+    const accounts: User[] = [
+      { user_name: "duyanh22211", password: "duyanh123" },
+      { user_name: "demo", password: "Demo@123" },
+    ];
+    const account = accounts.find(
+      (item) =>
+        item.user_name === form.user_name && item.password === form.password,
+    );
 
-    if (userName !== form.user_name || passWord !== form.password) {
+    if (!account) {
       alert("Tài khoản hoặc mật khẩu không chính xác");
+      return;
     }
-    if (userName === form.user_name && passWord === form.password) {
-      localStorage.setItem("userName", userName);
-      alert("Đăng nhập thành công");
-      navigate("/", { replace: true });
-    }
+    localStorage.setItem("userName", account.user_name);
+    alert("Đăng nhập thành công");
+    navigate("/dashboard", { replace: true });
   };
   return (
     <section className="bg-neutral-secondary">
@@ -74,7 +77,6 @@ const Login = () => {
                 id="user_name"
                 className="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
                 placeholder="example@company.com"
-                required
               />
             </div>
             <div className="mb-4">
@@ -84,47 +86,23 @@ const Login = () => {
               >
                 Your password
               </label>
-              <div className="relative">
-                <input
-                  value={form.password}
-                  name="password"
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                    setForm((prve) => {
-                      return {
-                        ...prve,
-                        [e.target.name]: e.target.value,
-                      };
-                    })
-                  }
-                  type={showPassword ? "text" : "password"}
-                  id="password"
-                  className="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full pl-3 pr-11 py-2.5 shadow-xs placeholder:text-body [&::-ms-reveal]:hidden"
-                  placeholder="•••••••••"
-                  required
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
-                  className="absolute inset-y-0 right-0 flex items-center px-3 text-body hover:text-heading rounded-base cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-medium"
-                >
-                  <svg
-                    className="w-5 h-5"
-                    aria-hidden="true"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
-                    <circle cx="12" cy="12" r="3" />
-                    {showPassword && <path d="M4 4l16 16" />}
-                  </svg>
-                </button>
-              </div>
+              <input
+                value={form.password}
+                name="password"
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                  setForm((prve) => {
+                    return {
+                      ...prve,
+                      [e.target.name]: e.target.value,
+                    };
+                  })
+                }
+                type="password"
+                id="password"
+                className="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body [&::-ms-reveal]:hidden"
+                placeholder="•••••••••"
+                required
+              />
             </div>
             <div className="flex items-center justify-between my-6">
               <div className="flex items-center">
