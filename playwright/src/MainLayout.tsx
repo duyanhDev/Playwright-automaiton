@@ -1,14 +1,14 @@
+import Header from "./feature/header/header";
+
 function MainLayout() {
-    return (
-        <>
-            <h1>Duy Anh</h1>
-            <div>
-                <main>
-                    Nội dung trang
-                </main>
-            </div>
-        </>
-    );
+  return (
+    <>
+      <Header />
+      <div>
+        <main></main>
+      </div>
+    </>
+  );
 }
 
 export default MainLayout;

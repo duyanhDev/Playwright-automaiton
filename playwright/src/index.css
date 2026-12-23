@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/* Theme used by the Flowbite header */
+@theme inline {
+  --color-neutral-primary-soft: light-dark(
+    var(--color-white),
+    var(--color-gray-900)
+  );
+  --color-neutral-secondary-soft: light-dark(
+    var(--color-gray-100),
+    var(--color-gray-800)
+  );
+  --color-neutral-tertiary: light-dark(
+    var(--color-gray-200),
+    var(--color-gray-700)
+  );
+  --color-neutral-quaternary: light-dark(
+    var(--color-gray-300),
+    var(--color-gray-600)
+  );
+  --color-default: light-dark(var(--color-gray-200), var(--color-gray-700));
+  --color-heading: light-dark(var(--color-gray-900), var(--color-white));
+  --color-body: light-dark(var(--color-gray-600), var(--color-gray-300));
+  --color-brand: var(--color-blue-700);
+  --color-brand-strong: var(--color-blue-800);
+  --color-brand-medium: var(--color-blue-300);
+  --color-fg-brand: light-dark(var(--color-blue-700), var(--color-blue-400));
+  --radius-base: var(--radius-lg);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+}
